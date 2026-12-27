@@ -1,0 +1,177 @@
+# Manga: black ink on white paper, minimalist. Layout is inherited from Grafite (the launcher default).
+name = "Dragon Ball Z: Freeza"
+description = "Tema de mangá em preto e branco inspirado na batalha contra Freeza. Fan theme não oficial."
+author = "SEU NOME"
+version = "1.0.0"
+license = "Configuração e ícones próprios: CC BY 4.0. Arte de Dragon Ball pertence aos detentores; ver README.md"
+
+# Colors: ink and paper
+background = "#FAFAFA"
+surface = "#FFFFFF"
+surface_elevated = "#EDEDED"
+border = "#0A0A0A"
+badge = "#DADADA"
+text = "#000000"
+text_secondary = "#000000"
+muted = "#6B6B6B"
+dim = "#9A9A9A"
+accent = "#0A0A0A"
+accent_text = "#FFFFFF"
+accent_text_secondary = "#CFCFCF"
+success = "#0A0A0A"
+warning = "#3A3A3A"
+danger = "#0A0A0A"
+scrim = "#000000A0"
+
+# Style: hard panel edges, thick ink lines, offset black shadow
+corners = 0
+border_width = 3
+shadow = "hard"
+
+# Start menu (and games/details): manga panels as a full-screen background
+background_image = "images/background.jpg"
+
+# Heavy Latin face (Noto Sans CJK Black, Latin subset). A theme that names font uses its own family.
+font = "fonts/NotoSansCJK-Black-Latin.ttf"
+font_semibold = "fonts/NotoSansCJK-Black-Latin.ttf"
+font_bold = "fonts/NotoSansCJK-Black-Latin.ttf"
+
+# Header and footer hints: white letters with a black outline, over the black band
+text_outline = { color = "#0A0A0A", width = 2, ink = "#FFFFFF" }
+
+# Solid black footer band on the Systems and Details screens
+[frames.footer]
+image = "frames/footer.png"
+slice = 8
+scale = 1
+
+# Near-transparent white band behind every list item (9-slice, 8 px edges)
+[frames.row]
+image = "frames/row.png"
+slice = [8, 8, 8, 8]
+scale = 1
+pad = 0
+
+# Games screen: one element per text (no stacked outline copies), so it opens faster.
+
+[[view.lista.games.el]]
+id = "system-bg"
+kind = "image"
+src = ["backgrounds/${system}.jpg", "backgrounds/default.jpg"]
+rect = { x = 0, y = 0, w = 1, h = 1 }
+fit = "cover"
+z = -10
+
+[[view.lista.games.el]]
+id = "title-box"
+kind = "rect"
+rect = { x = 0, y = 0.012, w = 0.5, h = 0.086 }
+fill = "#0A0A0A"
+z = 4
+
+[[view.lista.games.el]]
+id = "system-name"
+kind = "text"
+text = "${system.name}"
+font = "bold"
+size = 0.0417
+color = "#FFFFFF"
+rect = { x = 0.03, y = 0.02, w = 0.6, h = 0.07 }
+align = "left"
+z = 5
+fit_text = "shrink"
+
+[[view.lista.games.el]]
+id = "counter"
+kind = "text"
+text = "${list.index} / ${list.total}"
+font = "bold"
+size = 0.0375
+color = "#FFFFFF"
+rect = { x = 0.6, y = 0.02, w = 0.37, h = 0.07 }
+align = "right"
+z = 5
+
+[[view.lista.games.el]]
+id = "list"
+kind = "list"
+rect = { x = 0.03, y = 0.1125, w = 0.56, h = 0.7875 }
+row = 0.0775
+size = 0.0375
+selected = { height = 0.0875, fill = "#0A0A0A", color = "#FFFFFF" }
+color = "#000000"
+align = "left"
+loop = true
+z = 10
+
+[[view.lista.games.el]]
+id = "cover"
+kind = "image"
+src = "game.cover"
+rect = { x = 0.640625, y = 0.1125, w = 0.328125, h = 0.583333 }
+fit = "contain"
+z = 10
+
+[[view.lista.games.el]]
+id = "last-played-label"
+kind = "text"
+text = "@last_played"
+upper = true
+size = 0.024
+color = "#CFCFCF"
+rect = { x = 0.640625, y = 0.705, w = 0.328125, h = 0.03 }
+align = "center"
+z = 10
+
+[[view.lista.games.el]]
+id = "last-played"
+kind = "text"
+text = "${game.last_played.never}"
+size = 0.03
+color = "#FFFFFF"
+rect = { x = 0.640625, y = 0.735, w = 0.328125, h = 0.04 }
+align = "center"
+z = 10
+
+[[view.lista.games.el]]
+id = "meta"
+kind = "text"
+text = "${game.year}  ${game.players}"
+size = 0.027
+color = "#FFFFFF"
+rect = { x = 0.640625, y = 0.78, w = 0.328125, h = 0.05 }
+align = "center"
+z = 10
+
+[[view.lista.games.el]]
+id = "footer-band"
+kind = "rect"
+rect = { x = 0, y = 0.9, w = 1, h = 0.1 }
+fill = "#000000"
+z = 19
+
+[[view.lista.games.el]]
+id = "hints"
+kind = "hints"
+rect = { x = 0.025, y = 0.92, w = 0.95, h = 0.06 }
+align = "left"
+color = "#FFFFFF"
+badge = "#FFFFFF"
+letter_color = "#0A0A0A"
+z = 20
+
+# Systems (console selection) screen: its own background, with a solid black right side.
+# The card behind the console picture stays (white on black), so the picture and name remain readable.
+[view.lista.systems]
+# the selected console's name larger, so it stands out in the panel
+info = { title = 0.075 }
+# no line above the footer, and no small summary text on the band
+divider = false
+summary = false
+decor = [ { image = "images/systems-bg.jpg", x = 0.0, y = 0.0, scale = 1, layer = "back" } ]
+
+[aspect.square.view.lista.systems]
+decor = [ { image = "images/systems-bg-square.jpg", x = 0.0, y = 0.0, scale = 1, layer = "back" } ]
+
+[aspect.wide.view.lista.systems]
+decor = [ { image = "images/systems-bg-wide.jpg", x = 0.0, y = 0.0, scale = 1, layer = "back" } ]
