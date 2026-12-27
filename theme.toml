@@ -1,10 +1,9 @@
 # Manga: black ink on white paper, minimalist. Layout is inherited from Grafite (the launcher default).
-name = "Dragon Ball Z: Freeza"
+name = "DBFZ"
 description = "Tema de mangá em preto e branco inspirado na batalha contra Freeza. Fan theme não oficial."
-author = "SEU NOME"
-version = "1.0.0"
-license = "Configuração e ícones próprios: CC BY 4.0. Arte de Dragon Ball pertence aos detentores; ver README.md"
-
+author = "LuisR36s"
+version = "1.0.b"
+license = "CC BY 4.0 (somente componentes originais; consulte README.md para créditos e direitos de terceiros)"
 # Colors: ink and paper
 background = "#FAFAFA"
 surface = "#FFFFFF"
